@@ -1,0 +1,4 @@
+interface:
+  display_name: "Supported Stack Selection"
+  short_description: "Choose supported stacks after checking compatibility"
+  default_prompt: "Use $select-supported-stack to prioritize current LTS or official production candidates, check key dependencies and deployment constraints, and recommend one supported combination with any necessary upgrade notices."

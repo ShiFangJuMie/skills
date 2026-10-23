@@ -1,0 +1,12 @@
+# macOS 目录元数据
+.DS_Store
+
+# 本地原始书籍；生成的 Skill 位于 skills/ 下
+/文章写作 skill/
+
+# 本项目 Skill 脚本的隔离 Python 环境
+/.venv/
+
+# 独立维护的第三方 Skill，仅供本地使用
+/.agents/skills/darwin-skill/
+/.agents/skills/skill-creator/
