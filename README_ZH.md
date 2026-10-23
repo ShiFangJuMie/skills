@@ -31,21 +31,10 @@ skills/                         # 仓库根目录
 
 产物列表变化时同步两份根 README。现有 Skill 在明确迁移范围前保留原有结构。
 
-## 维护与安装
+## 安装
 
-后续产物按 `skills/<skill-name>/SKILL.md` 的结构加入本仓库。提交与推送在仓库根目录进行，一次提交或推送可以包含多个 Skill 的更新；每个 Skill 目录无需独立的 Git 仓库。
-
-`darwin-skill` 和 `skill-creator` 是外部创作工具，各自由独立维护者和仓库维护。它们在 `.agents/skills/` 下的本地安装已由 Git 忽略，不列入本仓库的 Skill 产物；使用与更新遵循各自的上游文档。
-
-远端地址：`git@github.com:ShiFangJuMie/skills.git`。
-
-安装到其他项目时，在该项目的技能目录中创建软链接，指向本仓库对应 Skill 的真实绝对路径。所有项目共用这里的一份内容，修改后即可通过链接读取，无需复制或手动同步。
-
-例如，目标父目录已存在、安装位置尚不存在时，可以这样安装 `article-writing`：
+直接告诉 AI：「帮我安装 [https://github.com/ShiFangJuMie/skills](https://github.com/ShiFangJuMie/skills) 中的 `select-supported-stack` Skill。」也可以在终端运行以下命令；安装上表中的其他 Skill 时，替换名称即可：
 
 ```sh
-ln -s '/Users/shifang/Documents/ChatGPT/skills/skills/article-writing' \
-  '/Users/shifang/Documents/ChatGPT/微信公众号/.agents/skills/article-writing'
+npx skills add ShiFangJuMie/skills --skill select-supported-stack
 ```
-
-目标已存在时，先核对其内容，保留独立改动后再替换为链接。通过安装位置编辑文件也会直接修改本仓库内容；仓库路径改变后，需要更新相关软链接。

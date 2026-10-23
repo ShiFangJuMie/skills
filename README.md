@@ -31,21 +31,10 @@ Use English for new skills' canonical `SKILL.md`, agent-facing references, sourc
 
 Update both root README language versions when changing the skill catalog. Existing skills retain their current layout until explicitly migrated.
 
-## Maintenance and installation
+## Installation
 
-Add skills as `skills/<skill-name>/SKILL.md`. Commit and push from the repository root when authorized; one change may include multiple skills, and individual skill folders need no separate Git repositories.
-
-`darwin-skill` and `skill-creator` are external authoring tools with their own maintainers and repositories. Their local installations under `.agents/skills/` are ignored by Git and excluded from this repository's skill catalog. Follow their upstream documentation for use and updates.
-
-Remote: `git@github.com:ShiFangJuMie/skills.git`.
-
-To install in another project, create a symlink in the user-designated skill directory pointing to the real absolute path of this repository's skill. Every project then reads the same maintained files without copies or manual synchronization.
-
-For example, when the destination parent exists and the installation path is unused:
+Ask your AI assistant: “Install the `select-supported-stack` skill from [https://github.com/ShiFangJuMie/skills](https://github.com/ShiFangJuMie/skills) for me.” Or run the command below, replacing the skill name to install another skill from the table above:
 
 ```sh
-ln -s '/Users/shifang/Documents/ChatGPT/skills/skills/article-writing' \
-  '/Users/shifang/Documents/ChatGPT/微信公众号/.agents/skills/article-writing'
+npx skills add ShiFangJuMie/skills --skill select-supported-stack
 ```
-
-Inspect an existing destination and preserve independent changes before replacing anything with a link. Editing through an installed link changes this repository directly. Update links if the repository moves.
