@@ -31,7 +31,11 @@ For example:
 
 ## select-supported-stack
 
-When generating a new project, AI can rely on old tutorials or outdated version knowledge and choose components whose official security support has already ended. A project may run successfully while needing an upgrade from day one. This skill was created to check support status before those choices become part of the project, especially for beginners and intermediate developers unfamiliar with each ecosystem's release policies.
+I created this skill after PHP security issues brought a costly upgrade problem to my attention: some website operators only discovered that their PHP version had long lost support from the PHP development team when they needed a security fix. Falling far behind on versions meant a longer upgrade path, dependency compatibility work, and extensive testing. With no quick route to an upgrade, some had to take their sites offline first.
+
+Another practical problem is outdated version knowledge in AI models. Some models still give beginners installation instructions for outdated releases, including versions that no longer receive official support. Getting the project to run can hide the security maintenance and upgrade work those choices create.
+
+This skill aims to bring support status, remaining support time, and compatibility into new-project decisions, and give existing projects time to plan and test upgrades. It is especially useful for beginners and intermediate developers unfamiliar with each ecosystem's release policies.
 
 It starts with the latest long-term support (LTS) release or official production recommendation, checks key dependencies and deployment constraints, then explains one recommended combination. If a required component prevents using that candidate, an older version can be considered while it remains supported, with the reason and remaining support period made explicit. It covers ecosystems such as Node.js, PHP, Python, Java, .NET, React, and Next.js.
 
