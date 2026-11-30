@@ -6,18 +6,19 @@
       "aliases": ["node", "nodejs", "node.js"],
       "category": "runtime",
       "provider": "Node.js project",
-      "verified_at": "2026-10-23",
+      "verified_at": "2026-11-30",
       "policy": "designated_lts",
-      "default_candidate": {"line": "24", "channel": "lts"},
+      "default_candidate": {"line": "26", "channel": "lts"},
+      "next_candidate_check": "2027-10",
       "branches": [
-        {"line": "26", "channel": "current", "status": "current-not-lts", "scheduled_lts_start": "2026-10-28", "security_support_end": "2029-04-30"},
-        {"line": "24", "channel": "lts", "status": "lts", "security_support_end": "2028-04-30"},
+        {"line": "26", "channel": "lts", "status": "active-lts", "security_support_end": "2029-04-30"},
+        {"line": "24", "channel": "lts", "status": "maintenance-lts", "security_support_end": "2028-04-30"},
         {"line": "22", "channel": "lts", "status": "maintenance-lts", "security_support_end": "2027-04-30"},
         {"line": "20", "channel": "lts", "status": "eol", "security_support_end": "2026-04-30"},
         {"line": "18", "channel": "lts", "status": "eol", "security_support_end": "2025-04-30"}
       ],
       "sources": ["https://nodejs.org/en/about/previous-releases", "https://github.com/nodejs/Release#release-schedule"],
-      "notes": ["At verification, 26 was still Current. After its scheduled transition date, verify the actual status online rather than automatically promoting it to LTS.", "The official release model changes over time; do not infer LTS status from even or odd version numbers."]
+      "notes": ["At verification, 26 (Lithium) had entered Active LTS (2026-10-28) and 24 moved to Maintenance LTS; v27 is scheduled to enter LTS in 2027-10.", "The official release model changes over time; do not infer LTS status from even or odd version numbers."]
     },
     "python": {
       "name": "Python / CPython",
@@ -27,6 +28,7 @@
       "verified_at": "2026-10-23",
       "policy": "dated",
       "default_candidate": {"line": "3.15", "channel": "stable"},
+      "next_candidate_check": "2027-10",
       "branches": [
         {"line": "3.15", "channel": "stable", "status": "bugfix", "security_support_end": "2031-10"},
         {"line": "3.14", "channel": "stable", "status": "bugfix", "security_support_end": "2030-10"},
@@ -44,10 +46,12 @@
       "aliases": ["php"],
       "category": "runtime",
       "provider": "The PHP Group",
-      "verified_at": "2026-10-23",
+      "verified_at": "2026-11-30",
       "policy": "dated",
-      "default_candidate": {"line": "8.5", "channel": "stable"},
+      "default_candidate": {"line": "8.6", "channel": "stable"},
+      "next_candidate_check": "2027-11",
       "branches": [
+        {"line": "8.6", "channel": "stable", "status": "active", "active_support_end": "2028-12-31", "security_support_end": "2030-12-31"},
         {"line": "8.5", "channel": "stable", "status": "active", "active_support_end": "2027-12-31", "security_support_end": "2029-12-31"},
         {"line": "8.4", "channel": "stable", "status": "active", "active_support_end": "2026-12-31", "security_support_end": "2028-12-31"},
         {"line": "8.3", "channel": "stable", "status": "security", "active_support_end": "2025-12-31", "security_support_end": "2027-12-31"},
@@ -62,15 +66,15 @@
       "aliases": ["java", "jdk", "temurin", "eclipse temurin"],
       "category": "runtime",
       "provider": "Eclipse Adoptium / Temurin community",
-      "verified_at": "2026-10-23",
+      "verified_at": "2026-11-30",
       "policy": "vendor_lts",
       "default_candidate": {"line": "25", "channel": "lts"},
       "branches": [
-        {"line": "25", "channel": "lts", "status": "lts", "security_support_end": null, "support_at_least_until": "2031-09"},
-        {"line": "21", "channel": "lts", "status": "lts", "security_support_end": null, "support_at_least_until": "2029-12"},
-        {"line": "17", "channel": "lts", "status": "lts", "security_support_end": null, "support_at_least_until": "2027-10"},
-        {"line": "11", "channel": "lts", "status": "lts", "security_support_end": null, "support_at_least_until": "2027-10"},
-        {"line": "8", "channel": "lts", "status": "lts", "security_support_end": null, "support_at_least_until": "2030-12"}
+        {"line": "25", "channel": "lts", "status": "lts", "security_support_end": null, "support_at_least_until": "2033-09"},
+        {"line": "21", "channel": "lts", "status": "lts", "security_support_end": null, "support_at_least_until": "2031-09"},
+        {"line": "17", "channel": "lts", "status": "lts", "security_support_end": null, "support_at_least_until": "2029-01"},
+        {"line": "11", "channel": "lts", "status": "lts", "security_support_end": null, "support_at_least_until": "2032-01"},
+        {"line": "8", "channel": "lts", "status": "lts", "security_support_end": null, "support_at_least_until": "2032-12"}
       ],
       "sources": ["https://adoptium.net/support", "https://www.oracle.com/java/technologies/java-se-support-roadmap.html"],
       "notes": ["Temurin labels End of Availability as At least. Store these dates as lower bounds, still verify online, and do not assert that support ends on them.", "These commitments apply only to Temurin. The Oracle link distinguishes other distributions and commercial terms; do not apply Oracle commercial dates to Temurin or every OpenJDK build.", "Identify the JDK vendor in an existing project first; a newer non-LTS Java release does not automatically replace the latest LTS."]
@@ -80,16 +84,18 @@
       "aliases": ["dotnet", ".net", "c#", "asp.net core"],
       "category": "runtime",
       "provider": "Microsoft .NET",
-      "verified_at": "2026-10-23",
+      "verified_at": "2026-11-30",
       "policy": "designated_lts",
       "default_candidate": {"line": "10.0", "channel": "lts"},
+      "next_candidate_check": "2027-11",
       "branches": [
+        {"line": "11.0", "channel": "sts", "status": "active", "security_support_end": "2028-11-14"},
         {"line": "10.0", "channel": "lts", "status": "active", "security_support_end": "2028-11-14"},
-        {"line": "9.0", "channel": "sts", "status": "maintenance", "security_support_end": "2026-11-10"},
-        {"line": "8.0", "channel": "lts", "status": "maintenance", "security_support_end": "2026-11-10"}
+        {"line": "9.0", "channel": "sts", "status": "eol", "security_support_end": "2026-11-10"},
+        {"line": "8.0", "channel": "lts", "status": "eol", "security_support_end": "2026-11-10"}
       ],
       "sources": ["https://github.com/dotnet/core/blob/main/releases.md", "https://github.com/dotnet/core/blob/main/release-policies.md", "https://github.com/dotnet/core/blob/main/SECURITY.md"],
-      "notes": ["At verification, .NET 11 was RC/Go-Live, not a final release, and designated STS; it was not the latest released LTS.", "Use the shared official .NET/ASP.NET Core support policy, while checking SDK, runtime, target-framework, and operating-system compatibility separately."]
+      "notes": ["At verification, .NET 11.0 had released GA (2026-11-10) as STS; .NET 10.0 remained the latest released LTS, while .NET 8.0 and 9.0 reached EOL on 2026-11-10.", "Use the shared official .NET/ASP.NET Core support policy, while checking SDK, runtime, target-framework, and operating-system compatibility separately."]
     },
     "go": {
       "name": "Go",
@@ -112,12 +118,12 @@
       "aliases": ["rust", "rustc", "cargo"],
       "category": "runtime",
       "provider": "Rust project",
-      "verified_at": "2026-10-23",
+      "verified_at": "2026-11-30",
       "policy": "stable_channel",
-      "default_candidate": {"line": "1.99", "channel": "stable"},
-      "branches": [{"line": "1.99", "channel": "stable", "status": "stable", "security_support_end": null}],
+      "default_candidate": {"line": "1.100", "channel": "stable"},
+      "branches": [{"line": "1.100", "channel": "stable", "status": "stable", "security_support_end": null}],
       "sources": ["https://blog.rust-lang.org/", "https://www.rust-lang.org/tools/install"],
-      "notes": ["The latest official stable release at verification was 1.99.1. Store the release line here and resolve the stable toolchain online when used; beta/nightly channels, Rust editions, and MSRV are different concepts."]
+      "notes": ["The latest official stable release at verification was 1.100.1. Store the release line here and resolve the stable toolchain online when used; beta/nightly channels, Rust editions, and MSRV are different concepts."]
     },
     "react": {
       "name": "React",
@@ -136,15 +142,15 @@
       "aliases": ["next", "nextjs", "next.js"],
       "category": "frontend-framework",
       "provider": "Next.js / Vercel",
-      "verified_at": "2026-10-23",
+      "verified_at": "2026-11-30",
       "policy": "phased",
       "default_candidate": {"line": "16", "channel": "active-lts"},
       "branches": [
         {"line": "16", "channel": "active-lts", "status": "active-lts", "security_support_end": null},
-        {"line": "15", "channel": "maintenance-lts", "status": "requires-source-reconciliation", "security_support_end": null}
+        {"line": "15", "channel": "maintenance-lts", "status": "maintenance-lts", "security_support_end": "2027-01-31"}
       ],
       "sources": ["https://nextjs.org/support-policy"],
-      "notes": ["The official policy makes the latest final major Active LTS and moves older majors into Maintenance LTS, with duration measured from initial release. It does not provide a separate per-branch EOL calendar.", "At verification, the page still listed 15.x as Maintenance LTS despite a timing question between its initial release date and the two-year rule. Do not treat an inferred date as published EOL; check current announcements.", "Select an officially compatible Next.js, Node.js, and React combination; application code should not independently rewrite the framework-managed React channel."]
+      "notes": ["The official policy makes the latest final major Active LTS and moves older majors into Maintenance LTS, with duration measured from initial release. It does not provide a separate per-branch EOL calendar except when an extension is announced.", "At verification, Next.js explicitly extended Maintenance LTS security releases for 15.x through 2027-01-31 beyond its original two-year date. Check current announcements for 16.x.", "Select an officially compatible Next.js, Node.js, and React combination; application code should not independently rewrite the framework-managed React channel."]
     },
     "vue": {
       "name": "Vue",
@@ -163,29 +169,30 @@
       "aliases": ["angular", "@angular/core", "@angular/cli"],
       "category": "frontend-framework",
       "provider": "Angular team",
-      "verified_at": "2026-10-23",
+      "verified_at": "2026-11-30",
       "policy": "phased",
       "default_candidate": {"line": "22", "channel": "active"},
+      "next_candidate_check": "2027-06",
       "branches": [
         {"line": "22", "channel": "active", "status": "active", "active_support_end": "2027-06", "security_support_end": "2028-06"},
         {"line": "21", "channel": "lts", "status": "lts", "active_support_end": "2026-06-03", "security_support_end": "2027-06"},
-        {"line": "20", "channel": "lts", "status": "lts", "active_support_end": "2025-11-19", "security_support_end": "2026-11-28"}
+        {"line": "20", "channel": "lts", "status": "end-date-passed-recheck", "active_support_end": "2025-11-19", "security_support_end": "2026-11-28"}
       ],
       "sources": ["https://angular.dev/reference/releases"],
-      "notes": ["Each major proceeds from Active to LTS. Active is an officially supported final release, unlike Node.js Current. The first candidate at verification was 22; do not retreat to 21 merely for the LTS label, and still check the final combination.", "Future months are approximate official plans. The version policy changed, so do not infer dates from the former half-year cadence. Align CLI/core majors and consult the current Node.js/TypeScript matrix."]
+      "notes": ["Each major proceeds from Active to LTS. Active is an officially supported final release, unlike Node.js Current. The first candidate at verification was 22; do not retreat to 21 merely for the LTS label, and still check the final combination.", "At verification, Angular 20's listed LTS end date (2026-11-28) had passed while the official page still listed it in the supported table; verify online rather than copying stale status text.", "Future months are approximate official plans. The version policy changed, so do not infer dates from the former half-year cadence. Align CLI/core majors and consult the current Node.js/TypeScript matrix."]
     },
     "vite": {
       "name": "Vite",
       "aliases": ["vite", "create-vite"],
       "category": "build-tool",
       "provider": "Vite team",
-      "verified_at": "2026-10-23",
+      "verified_at": "2026-11-30",
       "policy": "rolling",
-      "default_candidate": {"line": "8.3", "channel": "stable"},
+      "default_candidate": {"line": "8.4", "channel": "stable"},
       "branches": [
-        {"line": "8.3", "channel": "stable", "status": "regular-fixes", "security_support_end": null},
-        {"line": "8.2", "channel": "stable", "status": "important-and-security-fixes", "security_support_end": null},
-        {"line": "8.1", "channel": "stable", "status": "security-fixes", "security_support_end": null},
+        {"line": "8.4", "channel": "stable", "status": "regular-fixes", "security_support_end": null},
+        {"line": "8.3", "channel": "stable", "status": "important-and-security-fixes", "security_support_end": null},
+        {"line": "8.2", "channel": "stable", "status": "security-fixes", "security_support_end": null},
         {"line": "7.3", "channel": "stable", "status": "important-and-security-fixes", "security_support_end": null},
         {"line": "6.4", "channel": "stable", "status": "security-fixes", "security_support_end": null}
       ],
@@ -200,6 +207,7 @@
       "verified_at": "2026-10-23",
       "policy": "designated_lts",
       "default_candidate": {"line": "5.2", "channel": "lts"},
+      "next_candidate_check": "2027-04",
       "branches": [
         {"line": "6.1", "channel": "stable", "status": "mainstream", "active_support_end": "2027-04", "security_support_end": "2027-12"},
         {"line": "6.0", "channel": "stable", "status": "extended", "active_support_end": "2026-08-04", "security_support_end": "2027-04"},
@@ -214,33 +222,34 @@
       "aliases": ["fastapi"],
       "category": "backend-framework",
       "provider": "FastAPI project",
-      "verified_at": "2026-10-23",
+      "verified_at": "2026-11-30",
       "policy": "stable_channel",
-      "default_candidate": {"line": "0.161", "channel": "stable"},
-      "branches": [{"line": "0.161", "channel": "stable", "status": "released", "security_support_end": null}],
+      "default_candidate": {"line": "0.165", "channel": "stable"},
+      "branches": [{"line": "0.165", "channel": "stable", "status": "released", "security_support_end": null}],
       "sources": ["https://fastapi.tiangolo.com/deployment/versions/", "https://fastapi.tiangolo.com/release-notes/"],
-      "notes": ["The latest final release at verification was 0.161.1. A 0.x minor may introduce incompatible changes; verify online and validate the application before pinning an appropriate version.", "The official guidance lets FastAPI select its compatible Starlette dependency. Do not independently force Starlette to its highest version."]
+      "notes": ["The latest final release at verification was 0.165.0. A 0.x minor may introduce incompatible changes; verify online and validate the application before pinning an appropriate version.", "The official guidance lets FastAPI select its compatible Starlette dependency. Do not independently force Starlette to its highest version."]
     },
     "spring-boot": {
       "name": "Spring Boot",
       "aliases": ["spring boot", "spring-boot"],
       "category": "backend-framework",
       "provider": "Spring community (not enterprise extended support)",
-      "verified_at": "2026-10-23",
+      "verified_at": "2026-11-30",
       "policy": "rolling",
-      "default_candidate": {"line": "4.1", "channel": "stable"},
-      "branches": [{"line": "4.1", "channel": "stable", "status": "released", "security_support_end": null}],
+      "default_candidate": {"line": "4.2", "channel": "stable"},
+      "branches": [{"line": "4.2", "channel": "stable", "status": "released", "security_support_end": null}],
       "sources": ["https://spring.io/projects/spring-boot", "https://github.com/spring-projects/spring-boot/wiki/Supported-Versions", "https://github.com/spring-projects/spring-boot/blob/main/SUPPORT.adoc"],
-      "notes": ["The official project page established the released 4.1 line. No precise deadline directly applicable to community users was established for this snapshot; consult current Support information online when used.", "Separate community support from paid enterprise extensions, and check JDK, Spring Framework, and dependency-management BOM compatibility."]
+      "notes": ["The official releases established the 4.2 line (4.2.0 released 2026-11-19). No precise deadline directly applicable to community users was established for this snapshot; consult current Support information online when used.", "Separate community support from paid enterprise extensions, and check JDK, Spring Framework, and dependency-management BOM compatibility."]
     },
     "laravel": {
       "name": "Laravel",
       "aliases": ["laravel"],
       "category": "backend-framework",
       "provider": "Laravel",
-      "verified_at": "2026-10-23",
+      "verified_at": "2026-11-30",
       "policy": "dated",
       "default_candidate": {"line": "13", "channel": "stable"},
+      "next_candidate_check": "2027-03",
       "branches": [
         {"line": "13", "channel": "stable", "status": "bugfix", "security_support_end": "2028-03-17"},
         {"line": "12", "channel": "stable", "status": "security", "active_support_end": "2026-08-13", "security_support_end": "2027-02-24"},
@@ -248,26 +257,28 @@
         {"line": "10", "channel": "stable", "status": "eol", "security_support_end": "2025-02-04"}
       ],
       "sources": ["https://laravel.com/docs/releases"],
-      "notes": ["Current releases follow a common support cycle; do not reuse historical Laravel LTS labels. General fixes for Laravel 13 end in Q3 2027 according to the source, so no exact date was invented.", "At verification, the official PHP matrix listed PHP 8.3–8.5 for Laravel 13. The minimum 8.3 is not the default recommendation for a new project."]
+      "notes": ["Current releases follow a common support cycle; do not reuse historical Laravel LTS labels. General fixes for Laravel 13 end in Q3 2027 according to the source, so no exact date was invented.", "At verification, the official PHP matrix listed PHP 8.3–8.5 for Laravel 13. The minimum 8.3 is not the default recommendation for a new project, and PHP 8.6 compatibility must be verified before combining them."]
     },
     "postgresql": {
       "name": "PostgreSQL",
       "aliases": ["postgres", "postgresql"],
       "category": "database",
       "provider": "PostgreSQL Global Development Group",
-      "verified_at": "2026-10-23",
+      "verified_at": "2026-11-30",
       "policy": "dated",
-      "default_candidate": {"line": "18", "channel": "stable"},
+      "default_candidate": {"line": "19", "channel": "stable"},
+      "next_candidate_check": "2027-09",
       "branches": [
+        {"line": "19", "channel": "stable", "status": "supported", "security_support_end": "2031-11-19"},
         {"line": "18", "channel": "stable", "status": "supported", "security_support_end": "2030-11-14"},
         {"line": "17", "channel": "stable", "status": "supported", "security_support_end": "2029-11-08"},
         {"line": "16", "channel": "stable", "status": "supported", "security_support_end": "2028-11-09"},
         {"line": "15", "channel": "stable", "status": "supported", "security_support_end": "2027-11-11"},
-        {"line": "14", "channel": "stable", "status": "supported", "security_support_end": "2026-11-12"},
+        {"line": "14", "channel": "stable", "status": "eol", "security_support_end": "2026-11-12"},
         {"line": "13", "channel": "stable", "status": "eol", "security_support_end": "2025-11-13"}
       ],
       "sources": ["https://www.postgresql.org/support/versioning/"],
-      "notes": ["The newest stable major listed in the official support table at verification was 18. The project recommends the current minor fix release of the selected major.", "Check managed-platform, extension, and driver availability. An upgrade notice does not authorize a database migration or production connection."]
+      "notes": ["The newest stable major listed in the official support table at verification was 19 (released 2026-11-19); 14 reached EOL on 2026-11-12. The project recommends the current minor fix release of the selected major.", "Check managed-platform, extension, and driver availability. An upgrade notice does not authorize a database migration or production connection."]
     },
     "mysql": {
       "name": "MySQL Server",
@@ -289,22 +300,24 @@
       "aliases": ["redis", "redis open source"],
       "category": "database",
       "provider": "Redis Open Source project",
-      "verified_at": "2026-10-23",
+      "verified_at": "2026-11-30",
       "policy": "stable_channel",
-      "default_candidate": {"line": "8.10", "channel": "stable"},
-      "branches": [{"line": "8.10", "channel": "stable", "status": "released", "security_support_end": null}],
+      "default_candidate": {"line": "8.12", "channel": "stable"},
+      "branches": [{"line": "8.12", "channel": "stable", "status": "released", "security_support_end": null}],
       "sources": ["https://github.com/redis/redis/releases/latest", "https://redis.io/docs/latest/operate/oss_and_stack/stack-with-enterprise/release-notes/"],
-      "notes": ["The latest official release at verification was 8.10.2, with security fixes in its announcement. Recheck the actual patched version when used; a cached release line is not a patch-level safety guarantee.", "This entry covers Redis Open Source only. Do not mix its lifecycle with Redis Software/Cloud or a managed service. The older documentation entry states that new release information has moved to GitHub."]
+      "notes": ["The latest official release at verification was 8.12.0. Recheck the actual patched version when used; a cached release line is not a patch-level safety guarantee.", "This entry covers Redis Open Source only. Do not mix its lifecycle with Redis Software/Cloud or a managed service. The older documentation entry states that new release information has moved to GitHub."]
     },
     "valkey": {
       "name": "Valkey",
       "aliases": ["valkey"],
       "category": "database",
       "provider": "Valkey community",
-      "verified_at": "2026-10-23",
+      "verified_at": "2026-11-30",
       "policy": "dated",
-      "default_candidate": {"line": "9.1", "channel": "stable"},
+      "default_candidate": {"line": "9.2", "channel": "stable"},
+      "next_candidate_check": "2027-05",
       "branches": [
+        {"line": "9.2", "channel": "stable", "status": "maintenance", "active_support_end": "2029-11-19", "security_support_end": "2031-11-19"},
         {"line": "9.1", "channel": "stable", "status": "maintenance", "active_support_end": "2029-05-19", "security_support_end": "2031-05-19"},
         {"line": "9.0", "channel": "stable", "status": "maintenance", "active_support_end": "2028-10-21", "security_support_end": "2028-10-21"},
         {"line": "8.1", "channel": "stable", "status": "maintenance", "active_support_end": "2028-03-31", "security_support_end": "2030-03-31"},
@@ -322,6 +335,7 @@
       "verified_at": "2026-10-23",
       "policy": "designated_lts",
       "default_candidate": {"line": "26.04", "channel": "lts"},
+      "next_candidate_check": "2028-04",
       "branches": [
         {"line": "26.04", "channel": "lts", "status": "standard-security-maintenance", "security_support_end": "2031-05"},
         {"line": "24.04", "channel": "lts", "status": "standard-security-maintenance", "security_support_end": "2029-05"},
@@ -336,16 +350,17 @@
       "aliases": ["debian", "trixie", "bookworm", "bullseye"],
       "category": "base-os",
       "provider": "Debian Security / Debian LTS",
-      "verified_at": "2026-10-23",
+      "verified_at": "2026-11-30",
       "policy": "phased",
       "default_candidate": {"line": "13", "channel": "stable"},
+      "next_candidate_check": "2027-06",
       "branches": [
         {"line": "13", "channel": "stable", "status": "stable", "active_support_end": "2028-08-09", "security_support_end": "2030-06-30"},
         {"line": "12", "channel": "oldstable", "status": "lts", "active_support_end": "2026-07-11", "security_support_end": "2028-06-30"},
-        {"line": "11", "channel": "oldoldstable", "status": "end-date-passed-recheck", "active_support_end": "2024-08-14", "security_support_end": "2026-08-31"}
+        {"line": "11", "channel": "oldoldstable", "status": "eol", "active_support_end": "2024-08-14", "security_support_end": "2026-08-31"}
       ],
       "sources": ["https://www.debian.org/releases/"],
-      "notes": ["The official production recommendation is stable, which was 13/trixie at verification. The fact that 12 had entered its LTS phase did not make it the newest production recommendation.", "Record the end of official security maintenance plus LTS, keeping ordinary EOL (end of general maintenance) and third-party paid ELTS distinct. LTS also has architecture and package-coverage limits.", "At verification, the page still described 11 as under LTS although its listed deadline had passed. Verify online rather than copying the old status text."]
+      "notes": ["The official production recommendation is stable, which was 13/trixie at verification. The fact that 12 had entered its LTS phase did not make it the newest production recommendation.", "Record the end of official security maintenance plus LTS, keeping ordinary EOL (end of general maintenance) and third-party paid ELTS distinct. LTS also has architecture and package-coverage limits.", "At verification, 11/bullseye was listed as an archived release under third-party paid extended LTS support only."]
     }
   }
 }

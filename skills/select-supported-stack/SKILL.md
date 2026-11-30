@@ -1,6 +1,6 @@
 ---
 name: select-supported-stack
-description: Select officially supported technology stacks compatible with key dependencies and deployment environments, using the latest released LTS or official production recommendation as the first candidate. Use when starting a project, choosing a stack, generating initial dependency/Docker/CI configuration, or changing version-related configuration in an existing project or investigating a known support risk. Use dated snapshots; verify online when security support ends within a year or has ended, no definite end date exists, a version is missing, or evidence conflicts. Give inexperienced users a clear recommendation and rationale. Do not turn routine feature work into a full dependency audit or project upgrade.
+description: Select officially supported technology stacks compatible with key dependencies and deployment environments, using the latest released LTS or official production recommendation as the first candidate. Use when starting a project, choosing a stack, generating initial dependency/Docker/CI configuration, or changing version-related configuration in an existing project or checking whether existing versions are approaching or past end of support. Use dated snapshots; verify online when security support ends within a year or has ended, no definite end date exists, a version is missing, or evidence conflicts. Give inexperienced users a clear recommendation and rationale. Do not turn routine feature work into a full dependency audit or project upgrade.
 ---
 
 # Select Supported Stack
@@ -31,7 +31,7 @@ Read the relevant entries in [references/versions.json](references/versions.json
 | Security support ends within one calendar year, including exactly one year away, today, or a past date | Verify official support status and recommended versions online before completing selection or presenting a confirmed expiry warning. |
 | No definite end date exists: `null`, a rolling rule, or an "at least until" commitment | Verify online for this selection or relevant version check to identify the latest released LTS or official production recommendation. |
 | A technology/branch is missing, the vendor differs, the snapshot is dated in the future, official sources conflict, or a newer final release is already known | Resolve the uncertainty online. Do not fill gaps from missing rows or model memory. |
-| During a new selection or branch change, a recorded LTS transition date for a newer branch of the same technology has arrived | Verify the actual transition online. A scheduled date does not automatically promote Current/prerelease to LTS, and a newer branch does not make an existing project's branch unsupported. |
+| During a new selection or branch change, a recorded LTS transition date or next expected release window (`scheduled_lts_start` / `next_candidate_check`) has arrived | Verify online whether the newer branch has been released or entered LTS. A scheduled date does not automatically promote Current/prerelease to LTS, and a newer branch does not make an existing project's branch unsupported. |
 
 Compare calendar years rather than always treating a year as 365 days. Clamp a leap-day anniversary to the last day of the corresponding month. Preserve official precision for `YYYY-MM` or `YYYY`: the period's start may trigger an early recheck, but do not declare EOL before the whole period has ended or invent an exact date.
 
@@ -103,7 +103,7 @@ Existing projects need no full version table when no relevant issue is found; a 
 - Selected versions match generated configuration, and validation is proportionate to the original task.
 - Security-only maintenance, lower-bound commitments, and unknown actual versions were not misclassified as EOL.
 
-Append this reusable reminder in the user's language, replacing the date:
+For stack selections, append this reusable reminder in the user's language, replacing the date:
 
 > These recommendations use information verified on YYYY-MM-DD and may become outdated. Check official support against the current date before reuse, and verify online whenever a recheck condition applies. Prefer the latest released LTS or official production recommendation after checking key dependencies and environments; explain the compatibility basis and remaining support time for an older branch.
 

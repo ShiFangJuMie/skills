@@ -25,6 +25,7 @@ The skill has no required online tool or runtime dependency. It includes no auto
 | `active_support_end` | End of general fixes/active maintenance, not necessarily the end of security support. |
 | `support_at_least_until` | A published lower bound, not EOL; do not copy it into `security_support_end`. |
 | `scheduled_lts_start` | Planned transition date. Verify actual release status when reached; do not automatically promote a branch. |
+| `next_candidate_check` | Optional next expected release or LTS window (`YYYY-MM`) for a newer default candidate; triggers an online check during new selections or branch changes without forcing lookups for supported existing projects. |
 | `notes` / `sources` | Qualifications, evidence boundaries, and official references. Prefer original policy or release pages. |
 
 Preserve the published date precision: `YYYY-MM-DD`, `YYYY-MM`, or `YYYY`. Preserve qualifications such as "at least", "scheduled", or "approximately" rather than inventing precise commitments. Store release lines and resolve current patches when installing dependencies; Python, PHP, and FastAPI release lines cannot be identified by their first version number alone.
@@ -35,7 +36,7 @@ Preserve the published date precision: `YYYY-MM-DD`, `YYYY-MM`, or `YYYY`. Prese
 - Java commitments apply only to the named Temurin distribution. Do not substitute Oracle commercial support dates. Temurin's "at least" dates are lower bounds, so those entries still require online verification.
 - Angular and Debian use LTS as a later maintenance phase. Their latest Active/stable branches already have official support; the later phase's label is not the selection criterion.
 - Ubuntu dates describe standard security maintenance, excluding Pro/Legacy by default. Debian includes official security maintenance and LTS, not automatic third-party paid ELTS. Check architecture, package coverage, and actual service conditions.
-- Next.js publishes a relative support policy without a separate branch-by-branch EOL calendar. The initial review found possible disagreement between an older branch's listed status and a date inferred from that policy. Keep `null`, check current sources, and do not publish an inferred deadline as an announced one.
+- Next.js publishes a relative support policy without a separate branch-by-branch EOL calendar, except when an explicit extension date is announced (such as 15.x through 2027-01-31). Keep `null` for branches without an announced deadline, check current sources, and do not publish an inferred deadline as an announced one.
 - MySQL distinguishes LTS and Innovation, but commercial support durations are not automatically free-update guarantees for every community user. Keep `null` when no applicable definite deadline was verified.
 - Spring Boot community maintenance differs from enterprise extended support. Its project page can establish a released branch; check current support details when selecting it.
 - React, Vue, FastAPI, and similar projects without published fixed per-branch deadlines use `null`. Being absent from the snapshot or no longer latest does not prove EOL. Vite and Go records reflect official rolling policies and require current online checks.
