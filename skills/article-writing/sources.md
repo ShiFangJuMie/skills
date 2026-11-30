@@ -23,9 +23,9 @@
 | 01–04 | 写作观念、习惯与学校规则 | [ch18](chapters/ch18-drafting-revision.md) 的过程与体裁原则；未逐条展开 |
 | 05–07 | 发布责任、过程、Writing GPS | [ch01](chapters/ch01-reader-purpose.md)、[ch18](chapters/ch18-drafting-revision.md)、[ch20](chapters/ch20-marketing.md) |
 | 08–11 | 初稿、删改、读者视角、重写 | [ch18](chapters/ch18-drafting-revision.md) |
-| 12–15 | 共情、先思考、组织、对具体的人写 | [ch01](chapters/ch01-reader-purpose.md)、[ch07](chapters/ch07-pyramid-structure.md)；未穷举十五种结构 |
+| 12–15 | 共情、先思考、组织、对具体的人写 | [ch01](chapters/ch01-reader-purpose.md)；组织原则归入 [ch07](chapters/ch07-pyramid-structure.md)，未穷举十五种结构 |
 | 16–19 | 助跑、词序、开头结尾 | [ch08](chapters/ch08-openings-endings.md)、[ch15](chapters/ch15-sentences.md) |
-| 20–26 | 展示、幽默、类比、感官、列表、教学、简洁 | [ch10](chapters/ch10-concrete.md)、[ch14](chapters/ch14-voice.md)；幽默专项未展开 |
+| 20–26 | 展示、幽默、类比、感官、列表、教学、简洁 | [ch10](chapters/ch10-concrete.md)；幽默专项未展开 |
 | 27–32 | 写作伙伴、编辑、目标、持续写作与期限 | [ch18](chapters/ch18-drafting-revision.md)，择取过程原则 |
 | 33–45 | 语法与用法 | [ch15](chapters/ch15-sentences.md)，只提炼可迁移原则；英语细则与词表未展开 |
 | 46–50 | 品牌声音与语气 | [ch14](chapters/ch14-voice.md) |
@@ -110,4 +110,4 @@
 
 作者的传播判断、经验比例、案例和示例数字，均按原书语境使用。本版未做原书所引研究的独立复核，也未把历史案例升级成当前事实。需要现实研究、数据、医疗、法律或平台规则时，针对实际写作任务重新核查。
 
-“任务卡”“反向提纲检查”“按任务路由”“四轮修订”和本 Skill 中标为自拟的例子属于跨书整合或教学设计；不冒称任何一位作者的命名框架。所述方法为提炼与转述，原始全文和图像不随本 Skill 分发。
+“任务卡”“反向提纲检查”“按任务路由”“实际执行的四轮（起草与三轮修订）”和本 Skill 中标为自拟的例子属于跨书整合或教学设计；不冒称任何一位作者的命名框架。所述方法为提炼与转述，原始全文和图像不随本 Skill 分发。

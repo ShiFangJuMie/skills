@@ -1,6 +1,6 @@
 # ch18 分开起草、判断与打磨
 
-来源：Handley《Everybody Writes》ch06–11、ch27–32；Zinsser《On Writing Well》ch10、ch21–25；刘军强《写作是门手艺》ch29–30。
+来源：Handley《Everybody Writes》ch06–11、ch27–32；Zinsser《On Writing Well》ch10、ch21–23；刘军强《写作是门手艺》ch29–30。
 
 ## 核心判断
 

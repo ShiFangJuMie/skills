@@ -1,6 +1,6 @@
 ---
 name: article-writing
-description: "用于文章选题与提纲、中文非虚构成稿、文章改写与诊断、标题和摘要设计。整合《写作是门手艺》《金字塔原理》《On Writing Well》《Made to Stick》《Everybody Writes》的读者定位、论证、结构、叙事、清晰表达与修订方法；也可按主题查询方法及原书出处。"
+description: "用于中文非虚构文章的选题与提纲、成稿（分析评论、科普解释、人物叙事、回忆游记、内容营销/Newsletter）、改稿润色与诊断、标题和摘要设计，以及按主题查询写作方法与出处。整合《写作是门手艺》《金字塔原理》《On Writing Well》《Made to Stick》《Everybody Writes》的核心方法；不用于纯虚构创作或代码/API技术文档。"
 ---
 
 # 文章写作
@@ -28,13 +28,15 @@ description: "用于文章选题与提纲、中文非虚构成稿、文章改写
 
 新写分析或知识文章，优先读 [选题](chapters/ch02-question-selection.md)、[论证](chapters/ch05-argument.md)、[结构](chapters/ch07-pyramid-structure.md) 和 [修订](chapters/ch18-drafting-revision.md)。人物、游记、回忆先读 [体裁路由](chapters/ch19-nonfiction-forms.md)；内容营销先读 [ch20](chapters/ch20-marketing.md)。
 
-局部润色只读 [词句](chapters/ch15-sentences.md)，需要时补 [段落](chapters/ch16-paragraphs.md) 或 [声音](chapters/ch14-voice.md)。遇到新问题再读取相应章节；不默认把 20 章全部载入。
+整体改稿或诊断，先看 [速查](cheatsheet.md) 和 [修订](chapters/ch18-drafting-revision.md)，再按主要问题补读 [论证](chapters/ch05-argument.md)、[结构](chapters/ch07-pyramid-structure.md)、[段落](chapters/ch16-paragraphs.md) 或 [声音](chapters/ch14-voice.md)。做提纲优先读 [选题](chapters/ch02-question-selection.md) 和 [结构](chapters/ch07-pyramid-structure.md)。
+
+短文、工作邮件或简短说明不必套用完整研究流程，按读者与核心直接起草，需要时查 [开头结尾](chapters/ch08-openings-endings.md) 与 [词句](chapters/ch15-sentences.md)。局部润色只读 [词句](chapters/ch15-sentences.md)，需要时补 [段落](chapters/ch16-paragraphs.md) 或 [声音](chapters/ch14-voice.md)。遇到新问题再读取相应章节；不默认把 20 章全部载入。
 
 ### 3. 建立问题、核心与证据
 
 说理文章先形成一个具体问题和暂定回答。用“观点 → 理由 → 证据”检查，并明确连接它们的前提。证据不足时，补核查、收窄结论或标记未知；既有答案可以被新证据修正。
 
-事实、引语、数据、亲历故事与研究出处都应来自实际材料。假设例子标为自拟；不能为了具体、生动或完整而创造真实人物的经历和原话。原书的历史案例是写法示范，不自动充当当前事实。
+事实、引语、数据、亲历故事与研究出处都应来自实际材料。假设例子标为自拟；不能为了具体、生动或完整而创造真实人物的经历和原话。原书的历史案例是写法示范，不自动充当当前事实。未在用户材料中出现、也未实际核查到来源的统计、研究与引语，不凭记忆补入正文；需要外部事实时先核查并标出处，无法核查时优先在正文中收窄判断，并在文末简短说明缺口。
 
 叙事文章以人物、处境、行动与变化建立中心；保留记录、记忆与推论的区别。没有进行研究的文章，不填造“方法”和“发现”。
 
