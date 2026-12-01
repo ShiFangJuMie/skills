@@ -18,14 +18,14 @@
         {"line": "18", "channel": "lts", "status": "eol", "security_support_end": "2025-04-30"}
       ],
       "sources": ["https://nodejs.org/en/about/previous-releases", "https://github.com/nodejs/Release#release-schedule"],
-      "notes": ["At verification, 26 (Lithium) had entered Active LTS (2026-10-28) and 24 moved to Maintenance LTS; v27 is scheduled to enter LTS in 2027-10.", "The official release model changes over time; do not infer LTS status from even or odd version numbers."]
+      "notes": ["At verification, 26 (Lithium) had entered Active LTS (2026-10-28) and 24 moved to Maintenance LTS; v27 is scheduled to enter LTS in 2027-10.", "The official release model changes over time; do not infer LTS status from even or odd version numbers, and do not rely on floating node:latest or Homebrew defaults across Current release windows."]
     },
     "python": {
       "name": "Python / CPython",
       "aliases": ["python", "python3", "cpython"],
       "category": "runtime",
       "provider": "CPython / Python Software Foundation",
-      "verified_at": "2026-10-23",
+      "verified_at": "2026-12-01",
       "policy": "dated",
       "default_candidate": {"line": "3.15", "channel": "stable"},
       "next_candidate_check": "2027-10",
@@ -95,14 +95,14 @@
         {"line": "8.0", "channel": "lts", "status": "eol", "security_support_end": "2026-11-10"}
       ],
       "sources": ["https://github.com/dotnet/core/blob/main/releases.md", "https://github.com/dotnet/core/blob/main/release-policies.md", "https://github.com/dotnet/core/blob/main/SECURITY.md"],
-      "notes": ["At verification, .NET 11.0 had released GA (2026-11-10) as STS; .NET 10.0 remained the latest released LTS, while .NET 8.0 and 9.0 reached EOL on 2026-11-10.", "Use the shared official .NET/ASP.NET Core support policy, while checking SDK, runtime, target-framework, and operating-system compatibility separately."]
+      "notes": ["At verification, .NET 11.0 had released GA (2026-11-10) as STS; .NET 10.0 remained the latest released LTS, while .NET 8.0 and 9.0 reached EOL on 2026-11-10.", "Unversioned package-manager installs such as brew install dotnet or floating latest container tags may resolve to STS rather than LTS. Check SDK, runtime, target-framework, and OS compatibility separately."]
     },
     "go": {
       "name": "Go",
       "aliases": ["go", "golang"],
       "category": "runtime",
       "provider": "Go project",
-      "verified_at": "2026-10-23",
+      "verified_at": "2026-12-01",
       "policy": "rolling",
       "default_candidate": {"line": "1.27", "channel": "stable"},
       "branches": [
@@ -125,17 +125,32 @@
       "sources": ["https://blog.rust-lang.org/", "https://www.rust-lang.org/tools/install"],
       "notes": ["The latest official stable release at verification was 1.100.1. Store the release line here and resolve the stable toolchain online when used; beta/nightly channels, Rust editions, and MSRV are different concepts."]
     },
+    "typescript": {
+      "name": "TypeScript",
+      "aliases": ["typescript", "ts", "tsc"],
+      "category": "language",
+      "provider": "Microsoft TypeScript team",
+      "verified_at": "2026-12-01",
+      "policy": "stable_channel",
+      "default_candidate": {"line": "7.0", "channel": "latest-stable"},
+      "branches": [
+        {"line": "7.0", "channel": "latest-stable", "status": "stable", "security_support_end": null},
+        {"line": "6.0", "channel": "transition", "status": "superseded", "security_support_end": null}
+      ],
+      "sources": ["https://www.typescriptlang.org/docs/handbook/release-notes/", "https://devblogs.microsoft.com/typescript/", "https://github.com/microsoft/TypeScript/releases"],
+      "notes": ["TypeScript publishes no fixed EOL or LTS calendar and maintains only the current stable line (7.0.2 on npm latest at verification).", "TypeScript 7.0 is the native Go compiler port and removes options deprecated in 6.0; verify framework, ESLint/type-aware plugin, and JS programmatic API compatibility (or @typescript/typescript6 bridge requirements) before adopting 7.x."]
+    },
     "react": {
       "name": "React",
       "aliases": ["react", "react-dom"],
       "category": "frontend",
       "provider": "React team",
-      "verified_at": "2026-10-23",
+      "verified_at": "2026-12-01",
       "policy": "stable_channel",
       "default_candidate": {"line": "19.3", "channel": "latest-stable"},
       "branches": [{"line": "19.3", "channel": "latest-stable", "status": "stable", "security_support_end": null}],
       "sources": ["https://react.dev/versions", "https://react.dev/community/versioning-policy"],
-      "notes": ["For direct use, the official recommendation is the Latest stable channel. No fixed per-major EOL calendar is published; absence from this snapshot does not establish EOL.", "Officially supported curated integrations, such as frameworks, may pin React Canary. Follow that framework combination and distinguish Canary from Experimental."]
+      "notes": ["For direct use, the official recommendation is the Latest stable channel (19.3.1 on npm latest at verification). No fixed per-major EOL calendar is published; absence from this snapshot does not establish EOL.", "Officially supported curated integrations, such as frameworks, may pin React Canary. Follow that framework combination and distinguish Canary from Experimental."]
     },
     "nextjs": {
       "name": "Next.js",
@@ -157,12 +172,27 @@
       "aliases": ["vue", "vuejs", "vue.js"],
       "category": "frontend",
       "provider": "Vue team",
-      "verified_at": "2026-10-23",
+      "verified_at": "2026-12-01",
       "policy": "stable_channel",
       "default_candidate": {"line": "3.5", "channel": "stable"},
       "branches": [{"line": "3.5", "channel": "stable", "status": "stable", "security_support_end": null}],
       "sources": ["https://vuejs.org/about/releases.html", "https://github.com/vuejs/core/releases/latest"],
-      "notes": ["The official latest release at verification was 3.5.44. There is no fixed release cycle; alpha/beta/rc/edge are not default production choices.", "Keep compiler and runtime versions compatible. Paid third-party extended maintenance is not automatically upstream support."]
+      "notes": ["The official latest release at verification was 3.5.46 (3.6 remained in rc). There is no fixed release cycle; alpha/beta/rc/edge are not default production choices.", "Keep compiler and runtime versions compatible. Paid third-party extended maintenance is not automatically upstream support."]
+    },
+    "nuxt": {
+      "name": "Nuxt",
+      "aliases": ["nuxt", "nuxtjs", "nuxt.js"],
+      "category": "frontend-framework",
+      "provider": "Nuxt team",
+      "verified_at": "2026-12-01",
+      "policy": "rolling",
+      "default_candidate": {"line": "4", "channel": "stable"},
+      "branches": [
+        {"line": "4", "channel": "stable", "status": "active", "security_support_end": null},
+        {"line": "3", "channel": "stable", "status": "eol", "security_support_end": "2026-07-31"}
+      ],
+      "sources": ["https://nuxt.com/docs/getting-started/upgrade", "https://github.com/nuxt/nuxt/releases/latest"],
+      "notes": ["At verification, Nuxt 4 (4.7.1 on npm latest) was the active stable major and Nuxt 3 had reached EOL on 2026-07-31. Each major is supported for at least 6 months after the next major releases.", "Check official compatibility across Nuxt, Vue, Vite, Nitro, and Node.js before selecting or upgrading."]
     },
     "angular": {
       "name": "Angular",
@@ -180,6 +210,18 @@
       ],
       "sources": ["https://angular.dev/reference/releases"],
       "notes": ["Each major proceeds from Active to LTS. Active is an officially supported final release, unlike Node.js Current. The first candidate at verification was 22; do not retreat to 21 merely for the LTS label, and still check the final combination.", "At verification, Angular 20's listed LTS end date (2026-11-28) had passed while the official page still listed it in the supported table; verify online rather than copying stale status text.", "Future months are approximate official plans. The version policy changed, so do not infer dates from the former half-year cadence. Align CLI/core majors and consult the current Node.js/TypeScript matrix."]
+    },
+    "tailwindcss": {
+      "name": "Tailwind CSS",
+      "aliases": ["tailwind", "tailwindcss", "tailwind css"],
+      "category": "frontend",
+      "provider": "Tailwind Labs",
+      "verified_at": "2026-12-01",
+      "policy": "stable_channel",
+      "default_candidate": {"line": "4.3", "channel": "latest-stable"},
+      "branches": [{"line": "4.3", "channel": "latest-stable", "status": "stable", "security_support_end": null}],
+      "sources": ["https://tailwindcss.com/blog", "https://github.com/tailwindlabs/tailwindcss/releases/latest"],
+      "notes": ["The latest official stable release at verification was 4.3.5. No fixed per-major EOL calendar is published; resolve the latest stable version via npm or official releases when initializing a project.", "Tailwind CSS v4 uses CSS-first configuration (@import \"tailwindcss\") and dedicated Vite/PostCSS integrations; do not default new projects to legacy v3 (tailwind.config.js) without a concrete dependency constraint."]
     },
     "vite": {
       "name": "Vite",
@@ -199,12 +241,40 @@
       "sources": ["https://vite.dev/releases", "https://vite.dev/guide/"],
       "notes": ["There is no separate LTS line. Support follows the current minor and preceding major/minor releases, so read the current official table online during selection.", "The official quickstart uses the latest scaffolder, but scaffolder and vite package versions must be checked separately. Minimum Node.js compatibility is not a runtime recommendation."]
     },
+    "express": {
+      "name": "Express",
+      "aliases": ["express", "expressjs", "express.js"],
+      "category": "backend-framework",
+      "provider": "OpenJS Foundation / Express project",
+      "verified_at": "2026-12-01",
+      "policy": "stable_channel",
+      "default_candidate": {"line": "5", "channel": "latest-stable"},
+      "branches": [
+        {"line": "5", "channel": "latest-stable", "status": "supported", "security_support_end": null},
+        {"line": "4", "channel": "maintenance", "status": "supported", "security_support_end": null},
+        {"line": "3", "channel": "legacy", "status": "eol", "security_support_end": "2015-07"}
+      ],
+      "sources": ["https://expressjs.com/en/support/", "https://github.com/expressjs/express/releases/latest"],
+      "notes": ["At verification, Express 5 (5.3.0 on npm latest, minimum Node.js 18) was the current latest major for new projects, while Express 4 remained listed as ongoing-supported. Only the latest version of a supported major line receives fixes.", "Do not default new projects to Express 4 out of habit; check middleware and route-pattern migration requirements when selecting 5.x, and do not treat Express 4 in an existing project as EOL."]
+    },
+    "nestjs": {
+      "name": "NestJS",
+      "aliases": ["nest", "nestjs", "@nestjs/core"],
+      "category": "backend-framework",
+      "provider": "NestJS project",
+      "verified_at": "2026-12-01",
+      "policy": "stable_channel",
+      "default_candidate": {"line": "12", "channel": "latest-stable"},
+      "branches": [{"line": "12", "channel": "latest-stable", "status": "stable", "security_support_end": null}],
+      "sources": ["https://docs.nestjs.com/", "https://github.com/nestjs/nest/releases/latest"],
+      "notes": ["At verification, NestJS 12 (12.6.3 on npm latest) was the latest stable major; no fixed per-major EOL calendar is published.", "NestJS 12 is ESM-first and requires Node.js >=20.19 or >=22.12 (with stricter requirements for some CLI schematics). Align @nestjs/* core packages, CLI, TypeScript, and Express/Fastify adapter versions together."]
+    },
     "django": {
       "name": "Django",
       "aliases": ["django"],
       "category": "backend-framework",
       "provider": "Django project",
-      "verified_at": "2026-10-23",
+      "verified_at": "2026-12-01",
       "policy": "designated_lts",
       "default_candidate": {"line": "5.2", "channel": "lts"},
       "next_candidate_check": "2027-04",
@@ -215,7 +285,7 @@
         {"line": "4.2", "channel": "lts", "status": "eol", "active_support_end": "2023-12-04", "security_support_end": "2026-04-07"}
       ],
       "sources": ["https://www.djangoproject.com/download/", "https://github.com/django/django/blob/main/docs/internals/release-process.md"],
-      "notes": ["The LTS-first candidate was 5.2 even though the latest official stable release was 6.1. The planned 6.2 LTS release in 2027-04 was not yet available at verification.", "The official project announced a release-policy change beginning with Django 2028. Recheck when used rather than treating that future model as already active.", "Django extended support is its official security/data-loss-fix period; the word extended does not by itself mean paid support."]
+      "notes": ["The LTS-first candidate was 5.2 even though pip install django / PyPI latest resolved to 6.1.3. The planned 6.2 LTS release in 2027-04 was not yet available at verification.", "The official project announced a release-policy change beginning with Django 2028. Recheck when used rather than treating that future model as already active.", "Django extended support is its official security/data-loss-fix period; the word extended does not by itself mean paid support."]
     },
     "fastapi": {
       "name": "FastAPI",
@@ -259,6 +329,25 @@
       "sources": ["https://laravel.com/docs/releases"],
       "notes": ["Current releases follow a common support cycle; do not reuse historical Laravel LTS labels. General fixes for Laravel 13 end in Q3 2027 according to the source, so no exact date was invented.", "At verification, the official PHP matrix listed PHP 8.3–8.5 for Laravel 13. The minimum 8.3 is not the default recommendation for a new project, and PHP 8.6 compatibility must be verified before combining them."]
     },
+    "symfony": {
+      "name": "Symfony",
+      "aliases": ["symfony"],
+      "category": "backend-framework",
+      "provider": "Symfony project",
+      "verified_at": "2026-12-01",
+      "policy": "designated_lts",
+      "default_candidate": {"line": "7.4", "channel": "lts"},
+      "next_candidate_check": "2027-11",
+      "branches": [
+        {"line": "8.2", "channel": "standard", "status": "maintained", "active_support_end": "2027-07", "security_support_end": "2027-07"},
+        {"line": "8.1", "channel": "standard", "status": "maintained", "active_support_end": "2027-01", "security_support_end": "2027-01"},
+        {"line": "8.0", "channel": "standard", "status": "eol", "active_support_end": "2026-07", "security_support_end": "2026-07"},
+        {"line": "7.4", "channel": "lts", "status": "lts", "active_support_end": "2028-11", "security_support_end": "2029-11"},
+        {"line": "6.4", "channel": "lts", "status": "security", "active_support_end": "2026-11", "security_support_end": "2027-11"}
+      ],
+      "sources": ["https://symfony.com/releases", "https://symfony.com/releases.json"],
+      "notes": ["Symfony standard releases receive only 8 months of support, whereas designated LTS releases (such as 7.4) receive 3 years of bug fixes and 4 years of security fixes. Unpinned Composer installs resolve to standard 8.x rather than LTS.", "Check Symfony's PHP version requirements for the selected line before pinning."]
+    },
     "postgresql": {
       "name": "PostgreSQL",
       "aliases": ["postgres", "postgresql"],
@@ -285,7 +374,7 @@
       "aliases": ["mysql", "mysql server"],
       "category": "database",
       "provider": "Oracle MySQL",
-      "verified_at": "2026-10-23",
+      "verified_at": "2026-12-01",
       "policy": "designated_lts",
       "default_candidate": {"line": "9.7", "channel": "lts"},
       "branches": [
@@ -293,7 +382,45 @@
         {"line": "8.4", "channel": "lts", "status": "lts", "security_support_end": null}
       ],
       "sources": ["https://dev.mysql.com/doc/refman/en/mysql-releases.html"],
-      "notes": ["The official policy distinguishes LTS and Innovation, and listed 9.7 LTS at verification. Later Innovation/LTS releases use calendar versioning; the first number does not identify LTS status.", "The 5 years of Premier plus 3 years of Extended support belong to the conditional Oracle Lifetime Support policy. They are not recorded as definite security-update deadlines for all community users.", "Server, Router, Shell, and Connectors need not use matching version numbers. Follow their official compatibility matrices."]
+      "notes": ["The official policy distinguishes LTS and Innovation, and listed 9.7 LTS (9.7.4.1) at verification. Docker mysql:latest and brew install mysql resolve to short-term Innovation releases (such as 26.10.0.1), not LTS; do not infer LTS from version numbers.", "The 5 years of Premier plus 3 years of Extended support belong to the conditional Oracle Lifetime Support policy. They are not recorded as definite security-update deadlines for all community users.", "Server, Router, Shell, and Connectors need not use matching version numbers. Follow their official compatibility matrices."]
+    },
+    "mariadb": {
+      "name": "MariaDB Server",
+      "aliases": ["mariadb", "mariadb server"],
+      "category": "database",
+      "provider": "MariaDB Foundation (community LTS)",
+      "verified_at": "2026-12-01",
+      "policy": "designated_lts",
+      "default_candidate": {"line": "12.3", "channel": "lts"},
+      "next_candidate_check": "2027-05",
+      "branches": [
+        {"line": "13.1", "channel": "rolling", "status": "short-term", "security_support_end": null},
+        {"line": "12.3", "channel": "lts", "status": "lts", "security_support_end": "2029-06-12"},
+        {"line": "11.8", "channel": "lts", "status": "lts", "security_support_end": "2028-06-04"},
+        {"line": "11.4", "channel": "lts", "status": "lts", "security_support_end": "2029-05-29"},
+        {"line": "10.11", "channel": "lts", "status": "lts", "security_support_end": "2028-02-16"},
+        {"line": "10.6", "channel": "lts", "status": "eol", "security_support_end": "2026-07-06"}
+      ],
+      "sources": ["https://mariadb.org/about/#maintenance-policy", "https://mariadb.org/download/"],
+      "notes": ["Dates record MariaDB Foundation community LTS maintenance (3 years from 11.8/12.3 onward; 5 years for 11.4 and 10.11), not paid MariaDB Enterprise extended support.", "Docker mariadb:latest and brew install mariadb track short-term rolling releases (such as 13.1, supported only briefly), not LTS. Prefer a designated LTS branch for production."]
+    },
+    "mongodb": {
+      "name": "MongoDB Server",
+      "aliases": ["mongodb", "mongo"],
+      "category": "database",
+      "provider": "MongoDB",
+      "verified_at": "2026-12-01",
+      "policy": "dated",
+      "default_candidate": {"line": "8.0", "channel": "major"},
+      "next_candidate_check": "2027-09",
+      "branches": [
+        {"line": "8.0", "channel": "major", "status": "supported", "security_support_end": "2029-10-31"},
+        {"line": "7.0", "channel": "major", "status": "supported", "security_support_end": "2027-08-31"},
+        {"line": "6.0", "channel": "major", "status": "eol", "security_support_end": "2025-07-31"},
+        {"line": "5.0", "channel": "major", "status": "eol", "security_support_end": "2024-10-31"}
+      ],
+      "sources": ["https://www.mongodb.com/legal/support-policy/lifecycles"],
+      "notes": ["Prefer Major Releases (such as 8.0) for self-managed production rather than short-lived Rapid Releases (such as 8.2/8.3).", "Verify official driver compatibility and check SSPL licensing or managed Atlas version constraints before selecting."]
     },
     "redis": {
       "name": "Redis Open Source",
@@ -327,12 +454,28 @@
       "sources": ["https://valkey.io/topics/releases/"],
       "notes": ["The official table distinguishes maintenance from extended security support, and explicitly fully supports the latest stable release. Extended coverage applies only to selected minor lines; do not apply a major-level deadline to every minor."]
     },
+    "nginx": {
+      "name": "NGINX",
+      "aliases": ["nginx"],
+      "category": "web-server",
+      "provider": "NGINX open source",
+      "verified_at": "2026-12-01",
+      "policy": "stable_channel",
+      "default_candidate": {"line": "1.31", "channel": "mainline"},
+      "branches": [
+        {"line": "1.31", "channel": "mainline", "status": "recommended", "security_support_end": null},
+        {"line": "1.30", "channel": "stable", "status": "bugfix-only", "security_support_end": null},
+        {"line": "1.28", "channel": "legacy", "status": "eol", "security_support_end": null}
+      ],
+      "sources": ["https://nginx.org/en/download.html", "https://nginx.org/en/linux_packages.html"],
+      "notes": ["NGINX officially recommends the Mainline branch (1.31.10 at verification) for most production deployments. The Stable branch (1.30.8) only receives critical bug/security fixes for users constrained by third-party module ABI stability; do not pick Stable merely for its name.", "Distro-packaged nginx on Debian/Ubuntu/RHEL follows the OS backport policy rather than upstream version numbers."]
+    },
     "ubuntu": {
       "name": "Ubuntu LTS",
       "aliases": ["ubuntu", "ubuntu lts"],
       "category": "base-os",
       "provider": "Canonical standard security maintenance (Main)",
-      "verified_at": "2026-10-23",
+      "verified_at": "2026-12-01",
       "policy": "designated_lts",
       "default_candidate": {"line": "26.04", "channel": "lts"},
       "next_candidate_check": "2028-04",
@@ -361,6 +504,25 @@
       ],
       "sources": ["https://www.debian.org/releases/"],
       "notes": ["The official production recommendation is stable, which was 13/trixie at verification. The fact that 12 had entered its LTS phase did not make it the newest production recommendation.", "Record the end of official security maintenance plus LTS, keeping ordinary EOL (end of general maintenance) and third-party paid ELTS distinct. LTS also has architecture and package-coverage limits.", "At verification, 11/bullseye was listed as an archived release under third-party paid extended LTS support only."]
+    },
+    "alpine": {
+      "name": "Alpine Linux",
+      "aliases": ["alpine", "alpine linux"],
+      "category": "base-os",
+      "provider": "Alpine Linux project",
+      "verified_at": "2026-12-01",
+      "policy": "dated",
+      "default_candidate": {"line": "3.24", "channel": "stable"},
+      "next_candidate_check": "2027-01",
+      "branches": [
+        {"line": "3.24", "channel": "stable", "status": "main-and-community", "security_support_end": "2028-06-01"},
+        {"line": "3.23", "channel": "stable", "status": "main-only", "security_support_end": "2027-11-01"},
+        {"line": "3.22", "channel": "stable", "status": "main-only", "security_support_end": "2027-05-01"},
+        {"line": "3.21", "channel": "stable", "status": "eol", "security_support_end": "2026-11-01"},
+        {"line": "3.20", "channel": "stable", "status": "eol", "security_support_end": "2026-04-01"}
+      ],
+      "sources": ["https://alpinelinux.org/releases/"],
+      "notes": ["Each Alpine branch is supported for roughly two years; only the latest release covers both main and community repositories, while older supported branches receive security fixes for main only.", "Alpine uses musl libc rather than glibc; verify native-addon, prebuilt Python wheel, and runtime compatibility before preferring Alpine over Debian slim."]
     }
   }
 }

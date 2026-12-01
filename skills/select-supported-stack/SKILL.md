@@ -1,6 +1,6 @@
 ---
 name: select-supported-stack
-description: Select officially supported technology stacks compatible with key dependencies and deployment environments, using the latest released LTS or official production recommendation as the first candidate. Use when starting a project, choosing a stack, generating initial dependency/Docker/CI configuration, or changing version-related configuration in an existing project or checking whether existing versions are approaching or past end of support. Use dated snapshots; verify online when security support ends within a year or has ended, no definite end date exists, a version is missing, or evidence conflicts. Give inexperienced users a clear recommendation and rationale. Do not turn routine feature work into a full dependency audit or project upgrade.
+description: Select officially supported technology versions and check end-of-support risks across runtimes, frameworks, databases, and container base images. Use when scaffolding or starting a project, choosing a stack, writing or updating Dockerfile, CI, or package manifests (package.json, pyproject.toml, composer.json, etc.), upgrading a runtime or framework, or checking whether existing versions are approaching or past end of support. Do not turn routine feature work into a full dependency audit or automatic upgrade.
 ---
 
 # Select Supported Stack
@@ -29,7 +29,7 @@ Read the relevant entries in [references/versions.json](references/versions.json
 |---|---|
 | The relevant branch has a definite security-support end date later than today plus one calendar year | Prefer the dated snapshot to generate a candidate, then check project compatibility. State the snapshot date rather than claiming a fresh live check. |
 | Security support ends within one calendar year, including exactly one year away, today, or a past date | Verify official support status and recommended versions online before completing selection or presenting a confirmed expiry warning. |
-| No definite end date exists: `null`, a rolling rule, or an "at least until" commitment | Verify online for this selection or relevant version check to identify the latest released LTS or official production recommendation. |
+| No definite end date exists: `null`, a rolling rule, or an "at least until" commitment | For a new selection or upgrade of that component, verify online to identify the latest released LTS or official production recommendation. During an existing-project EOL check, skip forced online checks for `stable_channel` libraries without a published EOL calendar unless an upgrade, vulnerability, or compatibility issue is in scope. |
 | A technology/branch is missing, the vendor differs, the snapshot is dated in the future, official sources conflict, or a newer final release is already known | Resolve the uncertainty online. Do not fill gaps from missing rows or model memory. |
 | During a new selection or branch change, a recorded LTS transition date or next expected release window (`scheduled_lts_start` / `next_candidate_check`) has arrived | Verify online whether the newer branch has been released or entered LTS. A scheduled date does not automatically promote Current/prerelease to LTS, and a newer branch does not make an existing project's branch unsupported. |
 
@@ -41,11 +41,11 @@ Reuse evidence within the same selection or version check. Reevaluate these cond
 
 ## 3. Use interchangeable online capabilities
 
-Use available search, browser, page-reading, HTTP, or documentation tools. Any equivalent capability can serve; require no particular MCP, CLI, service, or tool installation.
+Use available search, browser, page-reading, HTTP, package-registry, or documentation tools. Any equivalent capability can serve; require no particular MCP, CLI, service, or tool installation. Batch or parallelize lookups across multiple technologies instead of querying them serially one by one.
 
 1. Follow an entry's `sources` or the product's official website to support policies, release status, schedules, and relevant security advisories. Send only the public product names and versions needed for the lookup, not local project contents.
 2. Confirm the version is released, its support phase, and the responsible provider from applicable official evidence. Search snippets, old tutorials, and third-party lifecycle aggregators are navigation aids. If official sources disagree, state the conflict rather than selecting a convenient answer.
-3. Verify lifecycle and patch level separately. Registry records can establish that a version exists or is deprecated; a `latest` tag alone proves neither LTS status, support duration, nor production suitability.
+3. Verify lifecycle and patch level separately. For `stable_channel` or single-track `rolling` packages with no separate LTS/STS/Innovation fork (such as React, Vue, Vite, Tailwind CSS, TypeScript, Express, NestJS, or FastAPI), a fast official registry or release-endpoint query (e.g., `npm view <pkg> version`, PyPI, Packagist, GitHub `releases/latest`) is sufficient to identify the current stable first candidate before checking compatibility and pinning a concrete version. For technologies with separate LTS/STS/Innovation tracks (Node.js, .NET, Java, MySQL, MariaDB, Django, Symfony) or any EOL check, a `latest` tag alone proves neither LTS status, support duration, nor production suitability.
 4. Record the actual check date, official links, and scope of each conclusion. If no deadline is published, say so. Do not infer a maintenance commitment from recent releases, commits, or popularity.
 
 If online verification fails, keep the result unverified. Do not claim the cache is confirmed safe/current or finalize a version pin that required an online check. Continue work independent of that selection. In existing projects, continue the original task and identify the specific unresolved risk. Ask about missing constraints or environments only when they materially affect the next step.

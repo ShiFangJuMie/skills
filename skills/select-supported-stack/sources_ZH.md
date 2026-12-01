@@ -35,11 +35,12 @@
 - 记录常见技术的默认候选、支持分支及必要的历史 EOL 分支。历史记录仅用于识别旧项目和过时模板，新项目候选按当前适用支持条件筛选；这不是完整历史目录，未收录技术和分支由通用流程联网核实。
 - Java 的具体日期和承诺仅适用于条目标明的 Temurin 发行版；不套用 Oracle 付费支持期限。Temurin 的 “at least” 记录为下限，因此仍走无明确截止时间的联网分支。
 - Angular 和 Debian 的 LTS 是正常支持后的维护阶段。最新 Active/stable 分支本身已正式受支持，推荐依据不是后半段阶段名称。
-- Ubuntu 记录标准安全维护范围，默认不计入 Pro/Legacy。Debian 记录官方安全维护与 LTS，不自动加入第三方付费 ELTS；使用时还要核对架构、包覆盖和实际服务条件。
+- Ubuntu 记录标准安全维护范围，默认不计入 Pro/Legacy。Debian 记录官方安全维护与 LTS，不自动加入第三方付费 ELTS。Alpine Linux 仅最新分支同时覆盖 `main` 与 `community` 仓库、较旧支持分支仅维护 `main`，且采用 musl libc 而非 glibc；使用时还要核对架构、包覆盖和实际服务条件。
 - Next.js 支持政策给出相对周期，通常没有逐分支 EOL 日历表，除非官方另行公布明确截止日（如 15.x 延长至 2027-01-31）。未公布明确日期的分支保留 `null` 并要求现场核对，不发布推算的截止日期。
-- MySQL 区分 LTS 与 Innovation，但商业支持年限不直接充当所有社区用户的免费更新承诺。未核实适用的明确截止日期时保留 `null`。
+- MySQL 区分 LTS 与 Innovation，MariaDB 区分社区 LTS、短期滚动版与付费企业延保，MongoDB 区分 Major Releases 与短期 Rapid Releases。不要对这些生态盲目信任浮动 `latest` 容器标签或 Homebrew 默认版本；未核实适用的明确社区截止日期时保留 `null`。
 - Spring Boot 区分社区维护与企业延长支持；项目页可确认当前正式版本线，具体支持期限需要使用时核对。
-- React/Vue/FastAPI 等未公布逐分支固定支持结束日期的记录为 `null`。历史版本不因未列入快照或不是最新版本就被标为 EOL。Vite/Go 的当前支持范围依据官方滚动规则记录，使用时仍需联网更新。
+- NGINX 官方面向多数生产场景推荐 Mainline 分支而非 Stable 分支；Stable 仅面向依赖第三方模块 ABI 稳定的仅修复场景。
+- TypeScript、React、Vue、Tailwind CSS、Express、NestJS、FastAPI 等未公布逐分支固定 EOL 日历的项目记录为 `null`。收录它们用于锚定官方来源与防过时大版本（如 TypeScript 7.x 原生编译器、Tailwind CSS v4、Express 5、NestJS 12），新选型时可通过官方包仓库或发布接口快速确认最新稳定候选。历史版本不因未列入快照或不是最新版本就被标为 EOL。Vite、Nuxt、Go 的当前支持范围依据官方滚动规则记录，新选型或升级时仍需联网核实。
 - 所有未来支持日期均是核验日可获得的官方计划，可能改变；此快照不提供软件无漏洞保证，也不替代实际补丁更新和原任务所需的验证。
 
 ## 兼容性流程来源
